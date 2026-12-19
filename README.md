@@ -8,8 +8,8 @@ This client app lets people browse listings, sign up as buyers or sellers, manag
 
 ## Live URL
 
-- Live site: adding after deployment
-- Server repo: https://github.com/srpranto/beche_daw_server
+- Live site: https://beche-daw-shahil-client.vercel.app
+- Server API: https://beche-daw-shahil-server.vercel.app`n- Server repo: https://github.com/srpranto/beche_daw_server
 
 ## Key features
 
@@ -63,3 +63,4 @@ This client app lets people browse listings, sign up as buyers or sellers, manag
 1. Install dependencies: `npm install`
 2. Add your environment variables in `.env.local`
 3. Start dev server: `npm run dev`
+
