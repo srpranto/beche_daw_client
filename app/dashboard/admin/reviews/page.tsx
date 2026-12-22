@@ -70,7 +70,7 @@ export default function AdminReviewsPage() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <a href={`/listings/${review.listingId}`} className="hover:text-primary max-w-44 truncate font-medium" target="_blank" rel="noreferrer">
+                      <a href={`/listings/${review.listingId}`} className="hover:text-primary block max-w-40 truncate font-medium" target="_blank" rel="noreferrer">
                         {review.listingTitle ?? "Listing"}
                       </a>
                     </TableCell>
@@ -81,7 +81,7 @@ export default function AdminReviewsPage() {
                         ))}
                       </span>
                     </TableCell>
-                    <TableCell className="max-w-72">
+                    <TableCell className="max-w-60">
                       <p className="truncate text-sm">{review.comment}</p>
                     </TableCell>
                     <TableCell>{formatDate(review.createdAt)}</TableCell>

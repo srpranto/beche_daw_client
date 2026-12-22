@@ -8,7 +8,9 @@ export function proxy(request: NextRequest) {
     .getAll()
     .some((c) => c.name === "better-auth.session_token" || c.name.endsWith("session_token"));
 
-  const privatePrefixes = ["/dashboard", "/checkout", "/payment", "/become-seller"];
+  // "/become-seller" is the public marketing page; the gated form lives at
+  // "/dashboard/user/become-seller". Its CTA handles guests server-side.
+  const privatePrefixes = ["/dashboard", "/checkout", "/payment"];
   const isPrivate = privatePrefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   if (isPrivate && !hasSession) {
@@ -25,5 +27,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/checkout/:path*", "/payment/:path*", "/become-seller", "/become-seller/:path*", "/login", "/register"],
+  matcher: ["/dashboard/:path*", "/checkout/:path*", "/payment/:path*", "/login", "/register"],
 };

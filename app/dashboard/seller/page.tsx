@@ -34,7 +34,7 @@ export default function SellerOverviewPage() {
 
       {isPending ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
             <StatCardSkeleton /> <StatCardSkeleton /> <StatCardSkeleton /> <StatCardSkeleton />
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
@@ -46,7 +46,7 @@ export default function SellerOverviewPage() {
         <ErrorState message={friendlyError(error)} onRetry={() => void refetch()} />
       ) : data ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
             <StatCard label="Total Listings" value={String(data.totalListings)} icon={Tags} hint={`${data.listingsByStatus.approved ?? 0} live · ${data.listingsByStatus.pending ?? 0} pending · ${data.listingsByStatus.sold ?? 0} sold`} />
             <StatCard label="Orders Received" value={String(data.ordersReceived)} icon={Package} hint="All time" />
             <StatCard label="Sales Revenue" value={formatBDT(data.salesRevenue)} icon={Banknote} hint="Paid orders" />

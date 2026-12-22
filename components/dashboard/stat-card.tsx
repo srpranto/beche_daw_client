@@ -12,7 +12,7 @@ export function StatCard({ label, value, hint, icon: Icon }: StatCardProps) {
   return (
     <Card className="py-0">
       <CardContent className="flex items-start justify-between gap-3 p-5">
-        <div>
+        <div className="min-w-0">
           <p className="text-muted-foreground text-sm font-medium">{label}</p>
           <p className="tnum font-display mt-1.5 text-[2rem] leading-none font-bold tracking-tight">{value}</p>
           {hint ? <p className="text-muted-foreground mt-1.5 text-xs">{hint}</p> : null}

@@ -32,7 +32,7 @@ export default function AdminOverviewPage() {
 
       {isPending ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
             <StatCardSkeleton /> <StatCardSkeleton /> <StatCardSkeleton /> <StatCardSkeleton /> <StatCardSkeleton />
           </div>
           <div className="grid gap-6 lg:grid-cols-2">
@@ -43,7 +43,7 @@ export default function AdminOverviewPage() {
         <ErrorState message={friendlyError(error)} onRetry={() => void refetch()} />
       ) : data ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
             <StatCard label="Total Users" value={String(data.totalUsers)} icon={Users} hint="All accounts" />
             <StatCard label="Total Sellers" value={String(data.totalSellers)} icon={Store} hint={`${data.pendingSellers} pending review`} />
             <StatCard label="Total Listings" value={String(data.totalListings)} icon={Tags} hint={`${data.listingsByStatus.approved ?? 0} live`} />

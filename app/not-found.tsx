@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export default function NotFound() {
   return (
     <main className="mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-4 py-24 text-center">
-      <span className="bg-surface text-muted-foreground flex size-20 items-center justify-center rounded-full">
+      <span className="bg-accent/15 text-accent-foreground flex size-20 items-center justify-center rounded-full">
         <Compass className="size-10" aria-hidden />
       </span>
       <h1 className="font-display text-4xl font-bold text-ink">404 — Lost in the bazaar</h1>

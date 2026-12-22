@@ -31,7 +31,6 @@ export default async function BecomeSellerPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="Sell on Bechedaw"
         title="Turn your spare shelf into income"
         description="Apply with your business details and NID, get approved by our admins, then list items that reach buyers nationwide."
         className="mb-12"

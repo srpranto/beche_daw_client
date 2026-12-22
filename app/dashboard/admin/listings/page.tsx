@@ -141,19 +141,19 @@ export default function AdminListingsPage() {
                       <div className="flex items-center gap-3">
                         {listing.images[0] ? (
                           // eslint-disable-next-line @next/next/no-img-element -- small admin thumbnail; uploaded URLs
-                          <img src={listing.images[0]} alt="" className="size-11 rounded-lg object-cover" />
+                          <img src={listing.images[0]} alt="" className="size-11 shrink-0 rounded-lg object-cover" />
                         ) : (
                           <span className="bg-surface size-11 rounded-lg" aria-hidden />
                         )}
-                        <div>
-                          <a href={`/listings/${listing.id}`} className="hover:text-primary block max-w-52 truncate font-medium">{listing.title}</a>
+                        <div className="min-w-0">
+                          <a href={`/listings/${listing.id}`} className="hover:text-primary block max-w-40 truncate font-medium">{listing.title}</a>
                           <p className="text-muted-foreground text-xs">{listing.location} · {listing.condition}</p>
                         </div>
-                        {listing.isFeatured ? <Badge variant="amber">Featured</Badge> : null}
+                        {listing.isFeatured ? <Badge variant="amber" className="shrink-0">Featured</Badge> : null}
                       </div>
                       {listing.rejectionReason ? <p className="text-danger mt-1 text-xs">Rejected: {listing.rejectionReason}</p> : null}
                     </TableCell>
-                    <TableCell>{listing.seller?.name ?? "—"}</TableCell>
+                    <TableCell><span className="block max-w-28 truncate">{listing.seller?.name ?? "—"}</span></TableCell>
                     <TableCell className="font-semibold">{formatBDT(listing.price)}</TableCell>
                     <TableCell><StatusBadge status={listing.status} /></TableCell>
                     <TableCell>{listing.views}</TableCell>

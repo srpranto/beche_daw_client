@@ -169,12 +169,12 @@ function AdminOrdersContent() {
                       <button type="button" className="hover:text-primary text-left font-mono text-xs font-medium" onClick={() => setSelectedId(order.id)}>
                         #{order.id.slice(-8)}
                       </button>
-                      <p className="text-muted-foreground text-xs">{order.listingSnapshot.title} · {formatDate(order.createdAt)}</p>
+                      <p className="text-muted-foreground max-w-56 truncate text-xs">{order.listingSnapshot.title} · {formatDate(order.createdAt)}</p>
                       {order.refundRequest ? <Badge variant="amber" className="mt-1">Refund requested</Badge> : null}
                     </TableCell>
                     <TableCell>
-                      <p className="text-sm">{order.buyer && "name" in order.buyer ? order.buyer.name : "—"}</p>
-                      <p className="text-muted-foreground text-xs">→ {order.seller && "name" in order.seller ? order.seller.name : "—"}</p>
+                      <p className="max-w-36 truncate text-sm">{order.buyer && "name" in order.buyer ? order.buyer.name : "—"}</p>
+                      <p className="text-muted-foreground max-w-36 truncate text-xs">→ {order.seller && "name" in order.seller ? order.seller.name : "—"}</p>
                     </TableCell>
                     <TableCell className="tnum font-semibold">{formatBDT(order.amount)}</TableCell>
                     <TableCell><StatusBadge status={order.paymentStatus} /></TableCell>

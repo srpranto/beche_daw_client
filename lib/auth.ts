@@ -1,7 +1,9 @@
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins";
 import { MongoClient, ObjectId } from "mongodb";
+import { PASSWORD_RE } from "@/lib/validations";
 
 const uri = process.env.MONGODB_URI ?? "mongodb://127.0.0.1:27017/bechedaw";
 const secret = process.env.BETTER_AUTH_SECRET ?? "dev-only-secret-change-in-production-0000";
@@ -32,6 +34,19 @@ export const auth = betterAuth({
   baseURL,
   secret,
   emailAndPassword: { enabled: true, minPasswordLength: 6 },
+  // Server-side password policy (client Zod alone is bypassable via direct API calls).
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/sign-up/email" && ctx.path !== "/change-password") return;
+      const password = (ctx.body as { password?: unknown } | undefined)?.password;
+      if (typeof password === "string" && !PASSWORD_RE.test(password)) {
+        throw new APIError("BAD_REQUEST", {
+          message: "Password must be at least 6 characters with one uppercase and one lowercase letter",
+          code: "WEAK_PASSWORD",
+        });
+      }
+    }),
+  },
   ...(googleEnabled
     ? {
         socialProviders: {

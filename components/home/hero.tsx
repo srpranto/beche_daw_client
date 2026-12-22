@@ -115,7 +115,7 @@ export function Hero({ featured, sellHref }: { featured: Listing[]; sellHref: st
                     {formatBDT(listing.price)}
                   </span>
                 </div>
-                <p className="line-clamp-1 px-3.5 py-3 text-sm font-semibold">{listing.title}</p>
+                <p className="truncate px-3.5 py-3 text-sm font-semibold">{listing.title}</p>
               </motion.article>
             ))
           )}

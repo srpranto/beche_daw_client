@@ -24,10 +24,13 @@ import { cn } from "@/lib/utils";
 
 function NavList({ items, onNavigate }: { items: DashboardNavItem[]; onNavigate?: () => void }) {
   const pathname = usePathname();
+  // Longest matching href wins, so nested routes (e.g. listings/create) highlight only one item.
+  const matches = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const activeHref = items.filter((i) => matches(i.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   return (
     <nav aria-label="Dashboard" className="space-y-1">
       {items.map((item) => {
-        const active = pathname === item.href || (item.href !== "/dashboard/user" && item.href !== "/dashboard/seller" && item.href !== "/dashboard/admin" && pathname.startsWith(`${item.href}/`));
+        const active = item.href === activeHref;
         return (
           <Link
             key={item.href}

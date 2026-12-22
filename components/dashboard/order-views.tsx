@@ -145,7 +145,7 @@ export function OrderActions({ order, side, invalidateKeys }: OrderActionsProps)
   });
 
   const delivered = useMutation({
-    mutationFn: () => api.patch(side === "seller" ? `/seller/sales/${order.id}/delivered` : `/orders/${order.id}/delivered`),
+    mutationFn: () => api.patch(`/orders/${order.id}/delivered`),
     onSuccess: () => {
       toast.success("Order marked as delivered");
       invalidate();
@@ -177,7 +177,7 @@ export function OrderActions({ order, side, invalidateKeys }: OrderActionsProps)
 
   const canCancel = side === "buyer" && order.status === "pending" && order.paymentStatus === "unpaid";
   const canRetry = order.status === "pending" && order.paymentStatus === "unpaid";
-  const canDelivered = order.status === "shipped";
+  const canDelivered = side === "buyer" && order.status === "shipped";
   const canReview = side === "buyer" && order.status === "delivered" && !order.hasReview;
   const canRefund = side === "buyer" && order.paymentStatus === "paid" && order.status !== "refunded" && !order.refundRequest;
   const canReceipt = order.paymentStatus === "paid";

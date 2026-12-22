@@ -49,7 +49,6 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <SectionHeading
-        eyebrow="About Bechedaw"
         title="বেচে দাও — give good things a second life"
         description="Bechedaw is a Bangladeshi community marketplace where pre-owned electronics, furniture, vehicles, books and fashion find new homes — safely."
         className="mb-12"

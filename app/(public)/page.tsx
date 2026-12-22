@@ -137,7 +137,7 @@ async function TestimonialsSection() {
   if (!testimonials || testimonials.length === 0) return null;
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <SectionHeading eyebrow="Community love" title="What buyers say" className="mb-10" />
+      <SectionHeading title="What buyers say" className="mb-10" />
       <TestimonialsCarousel testimonials={testimonials} />
     </section>
   );
@@ -198,7 +198,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading eyebrow="Hand-picked" title="Featured listings" align="left" />
+          <SectionHeading title="Featured listings" align="left" />
           <Button asChild variant="outline">
             <Link href="/listings">
               View all <ArrowRight className="size-4" aria-hidden />
@@ -212,7 +212,7 @@ export default function HomePage() {
 
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Simple by design" title="How Bechedaw works" description="From spare shelf to sold — in four honest steps." className="mb-12" />
+          <SectionHeading title="How Bechedaw works" description="From spare shelf to sold — in four honest steps." className="mb-12" />
           <ol className="relative grid gap-8 md:grid-cols-4">
             <span className="bg-border absolute top-8 right-[12%] left-[12%] hidden h-0.5 md:block" aria-hidden />
             {STEPS.map((step, i) => (
@@ -232,7 +232,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Popular categories" title="Browse by category" className="mb-10" />
+        <SectionHeading title="Browse by category" className="mb-10" />
         <Suspense fallback={<ListingGridSkeleton count={4} />}>
             <CategoriesSection />
           </Suspense>
@@ -240,7 +240,7 @@ export default function HomePage() {
 
       <section className="border-y border-border bg-surface">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow="Why choose us" title="Why buy on Bechedaw?" className="mb-12" />
+          <SectionHeading title="Why buy on Bechedaw?" className="mb-12" />
           <div className="mx-auto grid max-w-5xl gap-x-14 lg:grid-cols-2">
             {BENEFITS.map((b) => (
               <article key={b.title} className="group flex gap-4 border-b border-border/80 py-6">

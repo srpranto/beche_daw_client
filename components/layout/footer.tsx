@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 import Link from "next/link";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -9,7 +11,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export function Footer() {
-  const year = new Date().getFullYear();
+  // Read the year client-side only: accessing Date during prerender trips Next's
+  // blocking-prerender check, and the server snapshot intentionally stays null.
+  const year = useSyncExternalStore(emptySubscribe, () => new Date().getFullYear(), () => null);
   const [email, setEmail] = useState("");
 
   function subscribe(e: React.FormEvent) {
